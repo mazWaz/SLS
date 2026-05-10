@@ -43,7 +43,8 @@ pnpm tauri dev
 ## Docs
 
 - `docs/setup-windows.md` — install Kinect SDK + OpenNI2 + NiTE2
-- `docs/cross-compile-pi.md` — build .deb untuk Pi
+- `docs/pi-deployment.md` — build + deploy untuk Raspberry Pi (box64 strategy)
+- `docs/cross-compile-pi.md` — legacy notes
 - `docs/hardware-bom.md` — komponen + wiring + power untuk handheld portable
 - `docs/troubleshooting.md` — common errors + fixes
 - `scripts/install-openni-arm.sh` — auto-install Kinect stack di Pi

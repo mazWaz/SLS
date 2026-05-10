@@ -1,4 +1,9 @@
-# Cross-compile to Raspberry Pi 4/5
+# Cross-compile to Raspberry Pi 4/5 (LEGACY — see pi-deployment.md)
+
+> **Note**: This doc covered the original strategy (native ARM C++ sidecar
+> with NiTE2 ARM binary). NiTE2 has no ARM binary, so we now use box64
+> emulation instead. See `docs/pi-deployment.md` for the current approach.
+
 
 Two binaries must be cross-compiled:
 
