@@ -21,3 +21,7 @@ kinect-bridge/src/stb_image_write.h
 
 # OS
 Thumbs.db
+
+# Runtime logs
+tauri-dev.log
+tauri-dev.err
