@@ -25,3 +25,6 @@ Thumbs.db
 # Runtime logs
 tauri-dev.log
 tauri-dev.err
+
+# Portable distribution outputs
+dist-portable/
