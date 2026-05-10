@@ -86,6 +86,10 @@ static const char* joint_name(nite::JointType t) {
 int main(int argc, char** argv) {
   signal(SIGINT, on_sigint);
   signal(SIGTERM, on_sigint);
+  // Self-locate: chdir to the directory of this executable. Required for
+  // OpenNI's relative driver loading (Drivers/) and NiTE's relative data
+  // path (NiTE2/). Tauri's current_dir setting only sets initial cwd; some
+  // OpenNI internals re-resolve paths from process exe location.
   chdir_to_exe_dir();
 
   // Background thread: shut down cleanly when stdin closes (parent killed).

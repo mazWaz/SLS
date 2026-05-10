@@ -10,10 +10,16 @@ struct BridgeState {
 }
 
 fn spawn_bridge(app: &AppHandle, mode: &str) -> Result<CommandChild, String> {
+    let exe_dir = std::env::current_exe()
+        .ok()
+        .and_then(|p| p.parent().map(|p| p.to_path_buf()))
+        .ok_or_else(|| "could not resolve exe dir".to_string())?;
+
     let mut cmd = app
         .shell()
         .sidecar("kinect-bridge")
-        .map_err(|e| e.to_string())?;
+        .map_err(|e| e.to_string())?
+        .current_dir(&exe_dir);
 
     if mode == "ir" {
         cmd = cmd.args(["--mode=ir"]);
@@ -144,6 +150,7 @@ pub fn run() {
             if let Some(window) = app.get_webview_window("main") {
                 window.open_devtools();
             }
+            let _ = app;
             Ok(())
         })
         .run(tauri::generate_context!())
