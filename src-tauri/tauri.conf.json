@@ -1,0 +1,30 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "SLS Ghost Hunter",
+  "version": "0.1.0",
+  "identifier": "com.ramirezcorp.sls",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "SLS Ghost Hunter",
+        "width": 1280,
+        "height": 800,
+        "fullscreen": false,
+        "resizable": true
+      }
+    ],
+    "security": { "csp": null }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": ["icons/icon.ico", "icons/icon.png"],
+    "externalBin": ["binaries/kinect-bridge"]
+  }
+}
